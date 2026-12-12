@@ -569,6 +569,10 @@ the name was being typed, a contact's "Details" link hidden in the row's options
 list of sources by itself, and an account locked out for half an hour by the failed logins of earlier runs, which a
 login that works does not lift.
 
+## Sponsor
+
+Webship-js, its step packs, Webship Workspace and its plugins are free and open source. If they help your team, please [sponsor Webship](https://webship.co/sponsor). Sponsorship keeps them working with every new release of the platforms they test.
+
 ## License
 
 MIT, see [LICENSE](LICENSE).
