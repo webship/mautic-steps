@@ -4,6 +4,10 @@
 
 [![Test](https://github.com/webship/mautic-steps/actions/workflows/test.yml/badge.svg)](https://github.com/webship/mautic-steps/actions/workflows/test.yml)
 
+<!-- links:start -->
+**Links:** [npm](https://www.npmjs.com/package/@webship-js/mautic-steps) · [GitHub](https://github.com/webship/mautic-steps) · [Issues](https://github.com/webship/mautic-steps/issues) · [Releases](https://github.com/webship/mautic-steps/releases) · [Docs](https://webship.co/docs/webship-js/2.0.x/mautic-step-definitions) · [Webship-js](https://webship.co/docs/webship-js/2.0.x)
+<!-- links:end -->
+
 Cucumber step definitions for Mautic, the open-source marketing automation platform, with
 [webship-js](https://webship.co/docs/webship-js/2.0.x), a BDD browser automation harness built on Playwright and
 Cucumber-js.
@@ -45,7 +49,6 @@ CI builds a real site with [DDEV](https://ddev.com) on the runner, from the rele
 command-line installer, on two PHP lines, and runs the suite twice on every push and pull request, then the
 assertions that must fail; see [The test site](#the-test-site) and
 [`.github/workflows/test.yml`](.github/workflows/test.yml).
-
 
 ## From nothing to a green run
 
@@ -272,8 +275,12 @@ The settings (Configuration, Users, Roles) are read, never written.
 ## Install
 
 ```bash
-npm install --save-dev @webship-js/mautic-steps
+npm install --save-dev webship-js @webship-js/mautic-steps
 ```
+
+Then add its steps to `cucumber.js`, after those of webship-js, as in [From nothing to a green run](#from-nothing-to-a-green-run).
+
+In the [Webship Workspace](https://webship.co/docs/webship-workspace/1.0.x) (container-based, DDEV by default), the [`@webship.co/workspace-mautic`](https://webship.co/docs/webship-workspace/1.0.x/plugins/mautic) plugin builds a site and wires this pack into its tests: see [its Install section](https://github.com/webship/workspace-mautic#install).
 
 ## The test site
 
@@ -337,6 +344,18 @@ Run again with `ACCOUNTS_ONLY=1` and the same `SITE_DIR`, the build script puts 
 - **Failures say what was found.** `The list does not show "Nobody Here". It shows "Lina Haddad …", "Omar Saleh …"`,
   `The options of "Lina Haddad" have no "Archive". They offer "Edit", "Details", "Send email", "Delete".`, with a hint on
   where to look.
+
+## Users and roles
+
+The accounts this suite signs in as, each with a real role of Mautic (the build makes them with its own tools).
+
+| User | Role in Mautic | What they can do |
+| --- | --- | --- |
+| `administrator` | Administrator | Everything |
+| `marketer` | role Marketer (custom) | Contacts, segments, campaigns, emails |
+| `sales` | role Sales (custom) | Own contacts |
+
+Roles as Mautic documents them: https://docs.mautic.org/en/5.x/users_roles/managing_roles.html
 
 ## Accounts
 
