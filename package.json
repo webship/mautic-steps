@@ -1,6 +1,6 @@
 {
   "name": "@webship-js/mautic-steps",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "description": "Cucumber step definitions for Mautic, the open-source marketing automation platform, a plugin for webship-js (Playwright and Cucumber): the session and the refusals of a role, the menus, the lists (search, count, sort, the actions of a row), the forms of the administration and their fields, contacts (points, tags, segments, companies, history, notes, an email), segments and their filters, forms and their public page, assets, landing pages, emails, campaigns and the site's scheduled tasks, reports and the dashboard, and the mail the site sends.",
   "main": "tests/step-definitions/mautic-session.steps.js",
   "files": [
